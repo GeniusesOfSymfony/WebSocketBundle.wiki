@@ -96,6 +96,7 @@ app/config/config_prod.yml
          router:
              resources:
                  - '@AppBundle/Resources/config/pubsub/routing.yml'
+
 **8. Lets start the stunnel server**
 
 sudo stunnel /etc/stunnel/stunnel.conf
