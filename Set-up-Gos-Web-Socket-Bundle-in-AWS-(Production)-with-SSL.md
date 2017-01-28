@@ -41,23 +41,23 @@ sudo vim /etc/stunnel/stunnel.conf
 
 Copy paste the below configuartion
 
- debug = debug
-cert = /etc/ssl/certs/domainname.com.cert
-key = /etc/ssl/certs/domainname.com.cert.key
-#Remove TCP delay for local and remote.
-socket = l:TCP_NODELAY=1
-socket = r:TCP_NODELAY=1
-chroot = /var/run/stunnel/ #the changed root directory in which the stunnel process runs, for greater security
-pid = /stunnel.pid
-output = stunnel.log
-# IMPORTANT: If the websocketserver is on the same server as the webserver use this:
-local = 10.0.0.22 # Insert here your Private IP of EC2 instance that is secured with https.
+> debug = debug
+> cert = /etc/ssl/certs/domainname.com.cert
+> key = /etc/ssl/certs/domainname.com.cert.key
+> #Remove TCP delay for local and remote.
+> socket = l:TCP_NODELAY=1
+> socket = r:TCP_NODELAY=1
+> chroot = /var/run/stunnel/ #the changed root directory in which the stunnel process runs, for greater security
+> pid = /stunnel.pid
+> output = stunnel.log
+> # IMPORTANT: If the websocketserver is on the same server as the webserver use this:
+> local = 10.0.0.22 # Insert here your Private IP of EC2 instance that is secured with https.
 
-[websockets]
-accept = 9090 # This is the port from which my client will connect ans stunnel will intercept
-#connect = 8888
-# IMPORTANT: If you use the local variable above, you have to add the domainname here aswell.
-connect = 10.0.0.22:8443 # This is ip (EC2 private IP) and port on which ratchet is listening and stunnel will forward the request
+> [websockets]
+> accept = 9090 # This is the port from which my client will connect ans stunnel will intercept
+> #connect = 8888
+> # IMPORTANT: If you use the local variable above, you have to add the domainname here aswell.
+> connect = 10.0.0.22:8443 # This is ip (EC2 private IP) and port on which ratchet is listening and stunnel will forward the request
 **5. AWS firewall setting changes**
 
 For both load balancer and the EC2 instance change the inbond setting. Since my stunnel is listening on 9090, Ihave opened that port for communication For both load balancer and the EC2 instance change the inbond setting. Since my stunnel is listening on 9090, Ihave opened that port for communication
