@@ -11,7 +11,7 @@ Examples
 
 In my project AngularJS websocket client talks to the socket server implemented with AutobahnJS and gos-websocket.js. This is packaged in an separate application for deployment in Apache. This application talks to my symfony application (seperately deployed) which acts as the web socket server and it uses Ratchet. Basic documentation is available here - https://github.com/GeniusesOfSymfony/WebSocketBundle
 
-I was able to execute the web socket on this EC2 instance.
+I was able to execute the web socket on this EC2 instance with this config.
 
 **2. Configure AWS for Load balancer (out of scope of this documentation)**
 
