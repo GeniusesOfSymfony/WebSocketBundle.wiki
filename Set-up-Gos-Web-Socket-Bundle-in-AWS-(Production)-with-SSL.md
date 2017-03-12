@@ -81,6 +81,7 @@ For both load balancer and the EC2 instance change the inbond setting. Since my 
 a. configuration in app-run.js
 
  >var config_port = [{host: "domainname.com", port: "9090", secured: true}];
+
 b. configuration in bower_components/gos-websocket/src/gos-websocket.js
 
 this.websocket = WS.connect('wss' + '://' + 'domainname.com' + ':' + '9090');
