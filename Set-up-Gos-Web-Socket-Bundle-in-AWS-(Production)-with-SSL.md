@@ -92,12 +92,19 @@ b. configuration in bower_components/gos-websocket/src/gos-websocket.js
 >app/config/config_prod.yml
 
   >gos_web_socket:
+
      >server:
-         >port: 8443        #The port to which ratchet WS is listening 
+
+         >port: 8443        #The port to which ratchet WS is listening
+ 
          >host: ec2-51-11-111-11.ap-south-1.compute.amazonaws.com   #The EC2 instance bind to
+
          >router:
+
              >resources:
+
                  >- '@AppBundle/Resources/config/pubsub/routing.yml'
+
 
 **8. Lets start the stunnel server**
 
