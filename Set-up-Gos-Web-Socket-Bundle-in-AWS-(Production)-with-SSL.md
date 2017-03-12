@@ -78,13 +78,14 @@ Copy paste the below configuartion
 For both load balancer and the EC2 instance change the inbond setting. Since my stunnel is listening on 9090, Ihave opened that port for communication For both load balancer and the EC2 instance change the inbond setting. Since my stunnel is listening on 9090, Ihave opened that port for communication
 
 **6. Verify the wss/ip/port setting in ws client code (Angular code)**
+
 a. configuration in app-run.js
 
  >var config_port = [{host: "domainname.com", port: "9090", secured: true}];
 
 b. configuration in bower_components/gos-websocket/src/gos-websocket.js
 
-this.websocket = WS.connect('wss' + '://' + 'domainname.com' + ':' + '9090');
+ >this.websocket = WS.connect('wss' + '://' + 'domainname.com' + ':' + '9090');
 
 **7. Verify the setting in ws server side (PHP)**
 
