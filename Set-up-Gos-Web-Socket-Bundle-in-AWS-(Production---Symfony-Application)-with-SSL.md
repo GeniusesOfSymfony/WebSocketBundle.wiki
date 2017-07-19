@@ -21,7 +21,7 @@ Make sure the AWS firewall configurations are altered to allow websocket port to
 
 I was able to execute the web socket with this configuration too.
 
-**3. Configure the server for SSL (out of scope of this documentation) **
+**3. Configure the server for SSL (out of scope of this documentation)**
 
 Kindly go through the AWS documentation http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/SSL-on-an-instance.html
 
@@ -130,6 +130,7 @@ which will be fine on reboots.
 
 **10. lets start the gos web socket server (ratchet)**
 
+Move to project directory of Symfony before fireing the below command
 php app/console gos:websocket:server -e=prod -n
 
 Clear the cache of Symfony application before the websocket server is started. Also you can kill the stunnel server if any change is needed in stunnel configuration.
@@ -137,3 +138,27 @@ Clear the cache of Symfony application before the websocket server is started. A
 sudo kill cat /var/run/stunnel/stunnel.pid
 
 Now try to hit the secured wss:// URL and it should work.
+
+
+**11. Using Logrotate (Linux command/package) rotate the stunnel log file**
+This will help to keep the size of log file always under check
+
+sudo apt-get install logrotate
+cd /etc/logrotate.d/
+vim stunnel
+Copy paste below conf to it and save the file
+
+/var/run/stunnel/stunnel.log {
+daily
+rotate 30
+size 2M
+copytruncate
+dateext
+dateformat .%d%m%Y
+notifempty
+compress
+delaycompress
+}
+
+https://www.tecmint.com/install-logrotate-to-manage-log-rotation-in-linux/
+
