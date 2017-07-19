@@ -131,6 +131,7 @@ which will be fine on reboots.
 **10. lets start the gos web socket server (ratchet)**
 
 Move to project directory of Symfony before fireing the below command
+
 php app/console gos:websocket:server -e=prod -n
 
 Clear the cache of Symfony application before the websocket server is started. Also you can kill the stunnel server if any change is needed in stunnel configuration.
