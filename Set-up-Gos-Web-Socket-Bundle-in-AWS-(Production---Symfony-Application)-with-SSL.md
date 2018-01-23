@@ -164,9 +164,9 @@ delaycompress
 https://www.tecmint.com/install-logrotate-to-manage-log-rotation-in-linux/
 
 **12. Now, looks like in prod, socket server stops intermittently due to multiple reasons. One reason, If the server is running behind AWS Load Balancer, there is a max request duration which is set as 60 min. 
-To overcome this challenge, we will make websocket server and Stunnel as self healing services. When the server reboots or these services stops, it will be back in few seconds with out manual internevtion. 
+To overcome this challenge, we will make websocket server and Stunnel as self-healing services. When the server reboots or these services stop, it will be back in few seconds without manual intervention. 
 
-Based on your environment follow the steps to install daemontools in the below URL 
+Based on your environment follow the steps to install daemontools in the below URL **
 
 https://isotope11.com/blog/manage-your-services-with-daemontools
 
@@ -180,15 +180,25 @@ Check Whether stunnel is running in your server
 `ps -ef|grep stunnel`
 
 a. Follow below instructions to make stunnel a self healing service.
+
 `mkdir /services/stunnel/`
+
 `echo -e '#!/bin/sh\nexec stunnel /etc/stunnel/stunnel.conf' > /services/stunnel/run`
+
 `chmod 755 /services/stunnel/run`
+
 `ln -s /services/stunnel/ /service/`
+
 `mkdir /services/stunnel/log`
+
 `mkdir /services/stunnel/log/main`
+
 `vim /services/stunnel/log/run`
+
 `#!/bin/sh`
+
 `exec logger multilog t ./main`
+
 `chmod 755 /services/stunnel/log/run`
 
 Verify whether things are ok
@@ -198,24 +208,44 @@ Verify whether things are ok
 Kill stunnel service and see whether it coming back
 
 `sudo kill $(cat /var/run/stunnel/stunnel.pid)`
+
 `ps -ef|grep stunnel`
+
+I can see the below
+
+`root      2062     1  0 10:54 ?        00:00:00 stunnel /etc/stunnel/stunnel.conf`
 
 b. Follow below instructions to make websocket a self healing service (This is for Symfony2).
 
 `mkdir /services/Goswebsocket/`
+
 `ps -ef|grep php`
+
 `echo -e '#!/bin/sh\nexec php /var/www/html/wsrest/app/console gos:websocket:server -e=dev -n' > /services/Goswebsocket/run'
+
 `chmod 755 /services/Goswebsocket/run`
+
 `ln -s /services/Goswebsocket/ /service/`
+
 `mkdir /services/Goswebsocket/log`
+
 `mkdir /services/Goswebsocket/log/main`
+
 `#chmod 766 /services/Goswebsocket/log/main`
+
 `vim /services/Goswebsocket/log/run`
+
 `#!/bin/sh`
+
 `exec logger multilog t ./main`
+
 `chmod 755 /services/Goswebsocket/log/run`
 
 Kill websocket service and see whether it coming back
 
 `sudo kill $(cat <PHP PID>)`
+
 `ps -ef|grep php`
+
+I can see the below 
+`root      1910  1898  0 10:54 ?        00:00:00 php /var/www/html/wsrest/app/console gos:websocket:server -e=dev -n'
