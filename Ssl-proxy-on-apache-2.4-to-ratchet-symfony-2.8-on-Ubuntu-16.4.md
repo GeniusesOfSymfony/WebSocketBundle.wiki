@@ -13,11 +13,11 @@ Add this line under
 
 ### Symfony part:
 In config.yml
-# Web Socket Configuration
-gos_web_socket:
-    server:
-        port: 8080        #The port the socket server will listen on
-        host: 127.0.0.1   #The host ip to bind to
+`# Web Socket Configuration`
+`gos_web_socket:`
+    `server:`
+        `port: 8080        #The port the socket server will listen on`
+        `host: 127.0.0.1   #The host ip to bind to`
 
 Launch ratchet
 `php app/console gos:websocket:server`
