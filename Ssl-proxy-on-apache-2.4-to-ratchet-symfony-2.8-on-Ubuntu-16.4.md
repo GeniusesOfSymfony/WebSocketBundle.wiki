@@ -2,8 +2,8 @@ This is based in a running https configuration for Apache 2.4. Ratchet and Apach
 
 ### Apache part:
 
-`sudo a2enmod proxy proxy_http proxy_wstunnel`
-`sudo vim /etc/apache2/sites-available/your-site.conf`
+`sudo a2enmod proxy proxy_http proxy_wstunnel
+ sudo vim /etc/apache2/sites-available/your-site.conf`
 Add this line under 
 `<VirtualHost *:443>`
     `[...]`
