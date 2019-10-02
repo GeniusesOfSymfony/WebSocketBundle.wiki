@@ -29,49 +29,46 @@ However, after configuring SSL my web socket stopped working. Reason: The web so
 
 **4. Configuring stunnel (I am using AWS Linux AMI)**
 
+```sh
 sudo yum install stunnel
+```
 
 This will install the stunnel application in the server.
 
+```sh
 repoquery -l stunnel
+```
 
 This command will list all the files installed with stunnel application. Now create the configuration file with below command
 
+```sh
 sudo vim /etc/stunnel/stunnel.conf
+```
 
 Copy paste the below configuartion
 
-` debug = debug`
+```sh
+debug = debug
+cert = /etc/ssl/certs/domainname.com.cert
+key = /etc/ssl/certs/domainname.com.cert.key
 
-` cert = /etc/ssl/certs/domainname.com.cert`
+#Remove TCP delay for local and remote.
+socket = l:TCP_NODELAY=1
+socket = r:TCP_NODELAY=1
+chroot = /var/run/stunnel/ #the changed root directory in which the stunnel process runs, for greater security
+pid = /stunnel.pid
+output = stunnel.log
 
-` key = /etc/ssl/certs/domainname.com.cert.key`
+# IMPORTANT: If the websocketserver is on the same server as the webserver use this:
+local = 10.0.0.22 # Insert here your Private IP of EC2 instance that is secured with https.
 
-` #Remove TCP delay for local and remote.`
+[websockets]
+accept = 9090 # This is the port from which my client will connect ans stunnel will intercept
+#connect = 8888
 
-` socket = l:TCP_NODELAY=1`
-
-` socket = r:TCP_NODELAY=1`
-
-` chroot = /var/run/stunnel/ #the changed root directory in which the stunnel process runs, for greater security`
-
-` pid = /stunnel.pid`
-
-` output = stunnel.log`
-
-` # IMPORTANT: If the websocketserver is on the same server as the webserver use this:`
-
-` local = 10.0.0.22 # Insert here your Private IP of EC2 instance that is secured with https.`
-
-` [websockets]`
-
-` accept = 9090 # This is the port from which my client will connect ans stunnel will intercept`
-
-` #connect = 8888`
-
-` # IMPORTANT: If you use the local variable above, you have to add the domainname here aswell.`
-
-` connect = 10.0.0.22:8443 # This is ip (EC2 private IP) and port on which ratchet is listening and stunnel will forward the request`
+# IMPORTANT: If you use the local variable above, you have to add the domainname here aswell.
+connect = 10.0.0.22:8443 # This is ip (EC2 private IP) and port on which ratchet is listening and stunnel will forward the request
+```
 
 **5. AWS firewall setting changes**
 
@@ -89,54 +86,61 @@ b. configuration in bower_components/gos-websocket/src/gos-websocket.js
 
 **7. Verify the setting in ws server side (PHP)**
 
->app/config/config_prod.yml
-
-  >gos_web_socket:
-
-     >server:
-
-         >port: 8443        #The port to which ratchet WS is listening
- 
-         >host: ec2-51-11-111-11.ap-south-1.compute.amazonaws.com   #The EC2 instance bind to
-
-         >router:
-
-             >resources:
-
-                 >- '@AppBundle/Resources/config/pubsub/routing.yml'
-
+```yaml
+# app/config/config_prod.yml
+gos_web_socket:
+    server:
+        port: 8443        #The port to which ratchet WS is listening
+        host: ec2-51-11-111-11.ap-south-1.compute.amazonaws.com   #The EC2 instance bind to
+        router:
+            resources:
+                - '@AppBundle/Resources/config/pubsub/routing.yml'
+```
 
 **8. Lets start the stunnel server**
 
+```sh
 sudo stunnel /etc/stunnel/stunnel.conf
+```
 
 Watch for any errors in log
 
+```sh
 sudo vim /var/run/stunnel/stunnel.log
+```
 
 **9. Processes to bind to the non-local address**
 With Amazon EC2 and elastic IPs, the server doesn't actually know its IP as with most any other server.
 So you need to tell your linux to allow processes to bind to the non-local address. Just add the following line into /etc/sysctl.conf file:
 
-`# allow processes to bind to the non-local address`
-`# (necessary for apache/nginx in Amazon EC2)`
-`net.ipv4.ip_nonlocal_bind = 1`
+```sh
+# allow processes to bind to the non-local address
+# (necessary for apache/nginx in Amazon EC2)
+net.ipv4.ip_nonlocal_bind = 1
+```
+
 and then reload your sysctl.conf by:
 
-$ sysctl -p /etc/sysctl.conf
+```sh
+sysctl -p /etc/sysctl.conf
+```
 
 which will be fine on reboots.
 
 
 **10. lets start the gos web socket server (ratchet)**
 
-Move to project directory of Symfony before fireing the below command
+Move to project directory of Symfony before firing the below command
 
+```sh
 php app/console gos:websocket:server -e=prod -n
+```
 
 Clear the cache of Symfony application before the websocket server is started. Also you can kill the stunnel server if any change is needed in stunnel configuration.
 
+```sh
 sudo kill $(cat /var/run/stunnel/stunnel.pid)
+```
 
 Now try to hit the secured wss:// URL and it should work.
 
